@@ -47,6 +47,7 @@ Below is the official course schedule for **Fall 2026**.
 - 📄[Lecture Notes](lecture-notes/)
 - 📄[Assignments](assignments/)
 - 📄[Assignment Solutions](assignment-solutions/)
+- 💻 [Related Codes](related-codes/)
 
 ---
 

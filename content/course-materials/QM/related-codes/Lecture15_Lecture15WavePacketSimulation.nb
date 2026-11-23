@@ -1,0 +1,948 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 14.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       158,          7]
+NotebookDataLength[     47393,        940]
+NotebookOptionsPosition[     46619,        917]
+NotebookOutlinePosition[     47096,        935]
+CellTagsIndexPosition[     47053,        932]
+WindowTitle->Lecture 15 Wave-Packet Simulation
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["Lecture 15: Wave-Packet Simulation", "Title",ExpressionUUID->"cf74e8d7-17e5-4c2e-a0ef-af9b190384d9"],
+
+Cell["\<\
+Open the input cell and evaluate it with Shift+Enter. The script in the same \
+folder is loaded automatically.\
+\>", "Text",ExpressionUUID->"6cdcd555-4aa9-4b88-88a8-404d84190bd9"],
+
+Cell[CellGroupData[{
+
+Cell["\<\
+Get[FileNameJoin[{NotebookDirectory[], \"Lecture15WavePacketSimulation.wl\"}]];
+WavePacketSimulation[]\
+\>", "Input",
+ CellLabel->"In[11]:=",ExpressionUUID->"00a1ddaf-8ac5-47e5-b1fd-779bfdd61f43"],
+
+Cell[BoxData[
+ DynamicModuleBox[{$CellContext`measuredX$$ = None}, 
+  TagBox[
+   StyleBox[
+    DynamicModuleBox[{$CellContext`barrierWidth$$ = 
+     2.5, $CellContext`direction$$ = "From left", $CellContext`e0$$ = 
+     0.25, $CellContext`showEnergy$$ = True, $CellContext`showRT$$ = 
+     True, $CellContext`sigma$$ = 1.3, $CellContext`system$$ = 
+     "Finite barrier", $CellContext`time$$ = 
+     3.4000000000000004`, $CellContext`v0$$ = -0.35, $CellContext`waveForm$$ =
+      "Wave packet", $CellContext`waveViews$$ = {
+     "Magnitude", 
+      "Real part"}, $CellContext`x0$$ = -6., $CellContext`zeroMomentum$$ = 
+     False, Typeset`show$$ = True, Typeset`bookmarkList$$ = {}, 
+     Typeset`bookmarkMode$$ = "Menu", Typeset`animator$$, Typeset`animvar$$ = 
+     1, Typeset`name$$ = "\"untitled\"", Typeset`specs$$ = {{{
+        Hold[$CellContext`system$$], "Potential step", "System"}, {
+       "Free particle", "Potential step", "Finite barrier"}, ControlType -> 
+       PopupMenu}, {{
+        Hold[$CellContext`waveForm$$], "Wave packet", 
+        "Electron wave function form"}, {"Wave packet", "Plane wave"}, 
+       ControlType -> PopupMenu}, {{
+        Hold[$CellContext`waveViews$$], {"Magnitude"}, 
+        "Wave-function views"}, {
+       "Real part", "Imaginary part", "Magnitude", "Phase"}, ControlType -> 
+       CheckboxBar}, {{
+        Hold[$CellContext`direction$$], "From left", 
+        "Direction of incoming wave"}, {"From left", "From right"}, 
+       ControlType -> PopupMenu}, {{
+        Hold[$CellContext`e0$$], 0.55, "Central energy E0"}, 0.05, 1.5, 0.05, 
+       ControlType -> Manipulator}, {{
+        Hold[$CellContext`zeroMomentum$$], False, 
+        "Zero central momentum (free particle only)"}, {True, False}, 
+       ControlType -> Checkbox}, {{
+        Hold[$CellContext`v0$$], 0.75, "Potential value V0"}, -1., 1.2, 0.05, 
+       ControlType -> Manipulator}, {{
+        Hold[$CellContext`barrierWidth$$], 2.5, "Barrier width L"}, 0.5, 6., 
+       0.1, ControlType -> Manipulator}, {{
+        Hold[$CellContext`sigma$$], 1.2, "Initial width sigma"}, 0.5, 3.2, 
+       0.1, ControlType -> Manipulator}, {{
+        Hold[$CellContext`x0$$], -4., "Initial position x0"}, -8., 8., 0.2, 
+       ControlType -> Manipulator}, {{
+        Hold[$CellContext`time$$], 0., "Time"}, 0., 16., 0.1, ControlType -> 
+       Manipulator}, {{
+        Hold[$CellContext`showEnergy$$], True, "Show energy band"}, {
+       True, False}, ControlType -> Checkbox}, {{
+        Hold[$CellContext`showRT$$], True, "Show R and T"}, {True, False}, 
+       ControlType -> Checkbox}}, Typeset`size$$ = {
+     1082., {1028.2010498046875`, 1036.7989501953125`}}, Typeset`update$$ = 0,
+      Typeset`initDone$$, Typeset`skipInitDone$$ = False}, 
+     DynamicBox[Manipulate`ManipulateBoxes[
+      1, StandardForm, 
+       "Variables" :> {$CellContext`barrierWidth$$ = 
+         2.5, $CellContext`direction$$ = "From left", $CellContext`e0$$ = 
+         0.55, $CellContext`showEnergy$$ = True, $CellContext`showRT$$ = 
+         True, $CellContext`sigma$$ = 1.2, $CellContext`system$$ = 
+         "Potential step", $CellContext`time$$ = 0., $CellContext`v0$$ = 
+         0.75, $CellContext`waveForm$$ = 
+         "Wave packet", $CellContext`waveViews$$ = {
+          "Magnitude"}, $CellContext`x0$$ = -4., $CellContext`zeroMomentum$$ = 
+         False}, "ControllerVariables" :> {}, 
+       "OtherVariables" :> {
+        Typeset`show$$, Typeset`bookmarkList$$, Typeset`bookmarkMode$$, 
+         Typeset`animator$$, Typeset`animvar$$, Typeset`name$$, 
+         Typeset`specs$$, Typeset`size$$, Typeset`update$$, 
+         Typeset`initDone$$, Typeset`skipInitDone$$}, "Body" :> 
+       Module[{$CellContext`hbar$ = 1., $CellContext`m$ = 
+          1., $CellContext`xmin$ = -12., $CellContext`xmax$ = 
+          12., $CellContext`nx$ = 361, $CellContext`nk$ = 
+          520, $CellContext`xs$, $CellContext`potentialValues$, \
+$CellContext`energy$, $CellContext`meanEnergy$, $CellContext`energySpread$, \
+$CellContext`energyBand$, $CellContext`deltaK$, $CellContext`k0$, \
+$CellContext`q0$, $CellContext`vScale$, $CellContext`phaseVelocity$, \
+$CellContext`groupVelocity$, $CellContext`incidentWaveNumber$, \
+$CellContext`motionSign$, $CellContext`stepSense$, \
+$CellContext`scatteringSummary$, $CellContext`incidentPotential$, \
+$CellContext`destinationPotential$, $CellContext`presetButtons$, \
+$CellContext`boundaryLines$, $CellContext`qOf$, $CellContext`kOf$, \
+$CellContext`rLeft$, $CellContext`tLeft$, $CellContext`rRight$, \
+$CellContext`tRight$, $CellContext`sinOverQ$, $CellContext`barrierT$, \
+$CellContext`barrierR$, $CellContext`barrierState$, \
+$CellContext`packetBarrier$, $CellContext`freePacket$, \
+$CellContext`leftState$, $CellContext`rightState$, \
+$CellContext`packetFromLeft$, $CellContext`packetFromRight$, \
+$CellContext`psiValues$, $CellContext`probability$, $CellContext`viewValues$, \
+$CellContext`viewStyles$, $CellContext`selectedViews$, \
+$CellContext`waveRange$, $CellContext`probRange$, \
+$CellContext`potentialRange$, $CellContext`reflection$ = 
+          Indeterminate, $CellContext`transmission$ = 
+          Indeterminate, $CellContext`measurementButton$, \
+$CellContext`measurementLabel$, $CellContext`ks$, $CellContext`qs$, \
+$CellContext`dk$, $CellContext`dq$, $CellContext`xLabel$, \
+$CellContext`packetWarning$, $CellContext`validRight$, \
+$CellContext`energyEpilog$, $CellContext`energySummary$, \
+$CellContext`velocitySummary$, $CellContext`markerEpilog$}, \
+$CellContext`vScale$ = 
+          2. $CellContext`m$ ($CellContext`v0$$/$CellContext`hbar$^2); \
+$CellContext`energy$ = If[
+            
+            And[$CellContext`system$$ == 
+             "Free particle", $CellContext`zeroMomentum$$], 
+            0., $CellContext`e0$$]; $CellContext`deltaK$ = 
+          If[$CellContext`waveForm$$ == "Wave packet", 1./(
+            2. $CellContext`sigma$$), 0.]; $CellContext`k0$ = 
+          Sqrt[2. $CellContext`m$ $CellContext`energy$]/$CellContext`hbar$; \
+$CellContext`qOf$[
+            PatternTest[
+             Pattern[$CellContext`k$, 
+              Blank[]], NumericQ]] := 
+          Sqrt[$CellContext`k$^2 - $CellContext`vScale$ + 
+            0. I]; $CellContext`kOf$[
+            PatternTest[
+             Pattern[$CellContext`q$, 
+              Blank[]], NumericQ]] := 
+          Sqrt[$CellContext`q$^2 + $CellContext`vScale$ + 
+            0. I]; $CellContext`q0$ = $CellContext`qOf$[$CellContext`k0$]; \
+$CellContext`validRight$ = $CellContext`energy$ > $CellContext`v0$$; \
+$CellContext`incidentWaveNumber$ = If[
+            
+            And[$CellContext`system$$ == 
+             "Potential step", $CellContext`direction$$ == 
+             "From right", $CellContext`validRight$], 
+            Re[$CellContext`q0$], $CellContext`k0$]; $CellContext`motionSign$ = 
+          If[
+            
+            And[$CellContext`system$$ == 
+             "Potential step", $CellContext`direction$$ == "From right"], -1.,
+             1.]; $CellContext`phaseVelocity$ = $CellContext`motionSign$ \
+$CellContext`hbar$ ($CellContext`incidentWaveNumber$/(
+            2. $CellContext`m$)); $CellContext`groupVelocity$ = \
+$CellContext`motionSign$ $CellContext`hbar$ \
+($CellContext`incidentWaveNumber$/$CellContext`m$); $CellContext`meanEnergy$ = 
+          If[$CellContext`waveForm$$ == 
+            "Wave packet", $CellContext`energy$ + $CellContext`hbar$^2/(
+             8. $CellContext`m$ $CellContext`sigma$$^2), \
+$CellContext`energy$]; $CellContext`energySpread$ = 
+          If[$CellContext`waveForm$$ == 
+            "Wave packet", ($CellContext`hbar$^2/$CellContext`m$) 
+            Sqrt[$CellContext`incidentWaveNumber$^2 $CellContext`deltaK$^2 + \
+$CellContext`deltaK$^4/2], 0.]; $CellContext`energyBand$ = 
+          If[$CellContext`waveForm$$ == "Wave packet", {
+             Max[
+             0., $CellContext`meanEnergy$ - 
+              2. $CellContext`energySpread$], $CellContext`meanEnergy$ + 
+             2. $CellContext`energySpread$}, {$CellContext`energy$, \
+$CellContext`energy$}]; $CellContext`incidentPotential$ = 
+          If[$CellContext`direction$$ == "From left", 
+            0., $CellContext`v0$$]; $CellContext`destinationPotential$ = 
+          If[$CellContext`direction$$ == "From left", $CellContext`v0$$, 
+            0.]; $CellContext`stepSense$ = 
+          Which[Abs[$CellContext`v0$$] < 10^(-10), 
+            "flat", $CellContext`destinationPotential$ > \
+$CellContext`incidentPotential$, "uphill", True, 
+            "downhill"]; $CellContext`scatteringSummary$ = 
+          Switch[$CellContext`system$$, "Potential step", 
+            Row[{
+              Style["Step scattering: " <> $CellContext`stepSense$, Bold], 
+              "    V_left = 0,  V_right = ", 
+              NumberForm[$CellContext`v0$$, {4, 2}], "    incident ", 
+              ToLowerCase[$CellContext`direction$$], "    E0 ", 
+              
+              If[$CellContext`energy$ > $CellContext`destinationPotential$, 
+               ">", "<="], " V_destination"}], "Finite barrier", 
+            Row[{
+              Style[
+               If[$CellContext`v0$$ >= 0., "Finite barrier", "Finite well"], 
+               Bold], "    V0 = ", 
+              NumberForm[$CellContext`v0$$, {4, 2}], "    L = ", 
+              NumberForm[$CellContext`barrierWidth$$, {4, 2}], "    ", 
+              
+              If[$CellContext`energy$ < $CellContext`v0$$, 
+               "tunneling: E0 < V0", "above barrier: E0 > V0"]}], 
+            Blank[], Nothing]; $CellContext`rLeft$[
+            PatternTest[
+             Pattern[$CellContext`k$, 
+              Blank[]], NumericQ]] := 
+          Module[{$CellContext`q$ = $CellContext`qOf$[$CellContext`k$]}, \
+($CellContext`k$ - $CellContext`q$)/($CellContext`k$ + $CellContext`q$)]; \
+$CellContext`tLeft$[
+            PatternTest[
+             Pattern[$CellContext`k$, 
+              Blank[]], NumericQ]] := 
+          Module[{$CellContext`q$ = $CellContext`qOf$[$CellContext`k$]}, 
+            2. ($CellContext`k$/($CellContext`k$ + $CellContext`q$))]; \
+$CellContext`rRight$[
+            PatternTest[
+             Pattern[$CellContext`q$, 
+              Blank[]], NumericQ]] := 
+          Module[{$CellContext`k$ = $CellContext`kOf$[$CellContext`q$]}, \
+($CellContext`q$ - $CellContext`k$)/($CellContext`q$ + $CellContext`k$)]; \
+$CellContext`tRight$[
+            PatternTest[
+             Pattern[$CellContext`q$, 
+              Blank[]], NumericQ]] := 
+          Module[{$CellContext`k$ = $CellContext`kOf$[$CellContext`q$]}, 
+            2. ($CellContext`q$/($CellContext`q$ + $CellContext`k$))]; \
+$CellContext`sinOverQ$[
+            PatternTest[
+             Pattern[$CellContext`q, 
+              Blank[]], NumericQ], 
+            PatternTest[
+             Pattern[$CellContext`z, 
+              Blank[]], NumericQ]] := 
+          If[Abs[$CellContext`q] < 10^(-8), $CellContext`z, 
+            Sin[$CellContext`q $CellContext`z]/$CellContext`q]; \
+$CellContext`barrierT$[
+            PatternTest[
+             Pattern[$CellContext`k$, 
+              Blank[]], NumericQ]] := 
+          Module[{$CellContext`q$ = $CellContext`qOf$[$CellContext`k$], \
+$CellContext`denominator$}, $CellContext`denominator$ = 
+             Cos[$CellContext`q$ $CellContext`barrierWidth$$] - 
+              I (($CellContext`k$^2 + $CellContext`q$^2)/(
+               2. $CellContext`k$)) $CellContext`sinOverQ$[$CellContext`q$, \
+$CellContext`barrierWidth$$]; 
+            Exp[(-I) $CellContext`k$ \
+$CellContext`barrierWidth$$]/$CellContext`denominator$]; \
+$CellContext`barrierR$[
+            PatternTest[
+             Pattern[$CellContext`k$, 
+              Blank[]], NumericQ]] := 
+          Module[{$CellContext`q$ = $CellContext`qOf$[$CellContext`k$], \
+$CellContext`t$ = $CellContext`barrierT$[$CellContext`k$]}, $CellContext`t$ 
+             Exp[I $CellContext`k$ $CellContext`barrierWidth$$] (
+              Cos[$CellContext`q$ $CellContext`barrierWidth$$] - 
+              I $CellContext`k$ $CellContext`sinOverQ$[$CellContext`q$, \
+$CellContext`barrierWidth$$]) - 1.]; $CellContext`freePacket$[
+            PatternTest[
+             Pattern[$CellContext`x$, 
+              Blank[]], NumericQ], 
+            PatternTest[
+             Pattern[$CellContext`tt$, 
+              Blank[]], NumericQ]] := 
+          Module[{$CellContext`d$, $CellContext`xc$}, $CellContext`d$ = 
+             1. + I $CellContext`hbar$ ($CellContext`tt$/(
+                2. $CellContext`m$ $CellContext`sigma$$^2)); $CellContext`xc$ = \
+$CellContext`x0$$ + $CellContext`hbar$ $CellContext`k0$ \
+($CellContext`tt$/$CellContext`m$); ((1./(2. Pi $CellContext`sigma$$^2))^(1./
+                4)/Sqrt[$CellContext`d$]) 
+             Exp[(-($CellContext`x$ - $CellContext`xc$)^2)/(
+                4. $CellContext`sigma$$^2 $CellContext`d$) + 
+               I $CellContext`k0$ ($CellContext`x$ - $CellContext`x0$$) - 
+               I $CellContext`hbar$ $CellContext`k0$^2 ($CellContext`tt$/(
+                2. $CellContext`m$))]]; $CellContext`leftState$[
+            PatternTest[
+             Pattern[$CellContext`x$, 
+              Blank[]], NumericQ], 
+            Pattern[$CellContext`kvals$, 
+             Blank[List]], 
+            PatternTest[
+             Pattern[$CellContext`tt$, 
+              Blank[]], NumericQ]] := 
+          Module[{$CellContext`qvals$ = 
+             Map[$CellContext`qOf$, $CellContext`kvals$], $CellContext`rvals$ = 
+             Map[$CellContext`rLeft$, $CellContext`kvals$], \
+$CellContext`tvals$ = 
+             Map[$CellContext`tLeft$, $CellContext`kvals$], \
+$CellContext`evals$}, $CellContext`evals$ = $CellContext`hbar$^2 \
+($CellContext`kvals$^2/(2. $CellContext`m$)); 
+            If[$CellContext`x$ < 
+              0., (Exp[
+                I $CellContext`kvals$ $CellContext`x$] + $CellContext`rvals$ 
+                Exp[(-I) $CellContext`kvals$ $CellContext`x$]) 
+              Exp[(-I) $CellContext`evals$ \
+($CellContext`tt$/$CellContext`hbar$)], $CellContext`tvals$ 
+              Exp[I $CellContext`qvals$ $CellContext`x$] 
+              Exp[(-I) $CellContext`evals$ \
+($CellContext`tt$/$CellContext`hbar$)]]]; $CellContext`rightState$[
+            PatternTest[
+             Pattern[$CellContext`x$, 
+              Blank[]], NumericQ], 
+            Pattern[$CellContext`qvals$, 
+             Blank[List]], 
+            PatternTest[
+             Pattern[$CellContext`tt$, 
+              Blank[]], NumericQ]] := 
+          Module[{$CellContext`kvals$ = 
+             Map[$CellContext`kOf$, $CellContext`qvals$], $CellContext`rvals$ = 
+             Map[$CellContext`rRight$, $CellContext`qvals$], \
+$CellContext`tvals$ = 
+             Map[$CellContext`tRight$, $CellContext`qvals$], \
+$CellContext`evals$}, $CellContext`evals$ = $CellContext`hbar$^2 \
+(($CellContext`qvals$^2 + $CellContext`vScale$)/(2. $CellContext`m$)); 
+            If[$CellContext`x$ > 
+              0., (Exp[(-
+                  I) $CellContext`qvals$ $CellContext`x$] + \
+$CellContext`rvals$ Exp[I $CellContext`qvals$ $CellContext`x$]) 
+              Exp[(-I) $CellContext`evals$ \
+($CellContext`tt$/$CellContext`hbar$)], $CellContext`tvals$ 
+              Exp[(-I) $CellContext`kvals$ $CellContext`x$] 
+              Exp[(-I) $CellContext`evals$ \
+($CellContext`tt$/$CellContext`hbar$)]]]; $CellContext`barrierState$[
+            PatternTest[
+             Pattern[$CellContext`x$, 
+              Blank[]], NumericQ], 
+            Pattern[$CellContext`kvals$, 
+             Blank[List]], 
+            PatternTest[
+             Pattern[$CellContext`tt$, 
+              Blank[]], NumericQ]] := 
+          Module[{$CellContext`qvals$ = 
+             Map[$CellContext`qOf$, $CellContext`kvals$], $CellContext`tvals$ = 
+             Map[$CellContext`barrierT$, $CellContext`kvals$], \
+$CellContext`rvals$ = 
+             Map[$CellContext`barrierR$, $CellContext`kvals$], \
+$CellContext`evals$, $CellContext`spatial$}, $CellContext`evals$ = \
+$CellContext`hbar$^2 ($CellContext`kvals$^2/(
+               2. $CellContext`m$)); $CellContext`spatial$ = 
+             Which[$CellContext`x$ < 0., 
+               Exp[I $CellContext`kvals$ $CellContext`x$] + \
+$CellContext`rvals$ 
+                Exp[(-I) $CellContext`kvals$ $CellContext`x$], \
+$CellContext`x$ <= $CellContext`barrierWidth$$, 
+               
+               MapThread[# 
+                Exp[I #2 $CellContext`barrierWidth$$] (
+                 Cos[#3 ($CellContext`x$ - $CellContext`barrierWidth$$)] + 
+                 I #2 $CellContext`sinOverQ$[#3, $CellContext`x$ - \
+$CellContext`barrierWidth$$])& , {$CellContext`tvals$, $CellContext`kvals$, \
+$CellContext`qvals$}], True, $CellContext`tvals$ 
+               Exp[I $CellContext`kvals$ $CellContext`x$]]; \
+$CellContext`spatial$ 
+             Exp[(-I) $CellContext`evals$ \
+($CellContext`tt$/$CellContext`hbar$)]]; $CellContext`packetFromLeft$[
+            PatternTest[
+             Pattern[$CellContext`tt$, 
+              Blank[]], NumericQ]] := 
+          Module[{$CellContext`kmin$, $CellContext`kmax$, $CellContext`a$, \
+$CellContext`norm$}, $CellContext`kmin$ = 
+             Max[0., $CellContext`k0$ - 
+               5./$CellContext`sigma$$]; $CellContext`kmax$ = \
+$CellContext`k0$ + 5./$CellContext`sigma$$; $CellContext`ks$ = 
+             Subdivide[$CellContext`kmin$, $CellContext`kmax$, \
+$CellContext`nk$]; $CellContext`dk$ = ($CellContext`kmax$ - \
+$CellContext`kmin$)/$CellContext`nk$; $CellContext`a$ = (
+                2. ($CellContext`sigma$$^2/Pi))^(1./4) 
+              Exp[(-$CellContext`sigma$$^2) ($CellContext`ks$ - \
+$CellContext`k0$)^2 - 
+                I ($CellContext`ks$ - $CellContext`k0$) $CellContext`x0$$]; \
+$CellContext`norm$ = 
+             Sqrt[Total[
+                Abs[$CellContext`a$]^2] $CellContext`dk$]; $CellContext`a$ = \
+$CellContext`a$/$CellContext`norm$; 
+            Table[Total[$CellContext`a$ \
+$CellContext`leftState$[$CellContext`x, $CellContext`ks$, $CellContext`tt$]] \
+($CellContext`dk$/Sqrt[
+               2. Pi]), {$CellContext`x, $CellContext`xs$}]]; \
+$CellContext`packetFromRight$[
+            PatternTest[
+             Pattern[$CellContext`tt$, 
+              Blank[]], NumericQ]] := If[
+            Not[$CellContext`validRight$], 
+            ConstantArray[0. + 0. I, 
+             Length[$CellContext`xs$]], 
+            
+            Module[{$CellContext`qmin$, $CellContext`qmax$, $CellContext`a$, \
+$CellContext`norm$}, $CellContext`q0$ = 
+              Sqrt[2. $CellContext`m$ ($CellContext`energy$ - \
+$CellContext`v0$$)]/$CellContext`hbar$; $CellContext`qmin$ = 
+              Max[0., $CellContext`q0$ - 
+                5./$CellContext`sigma$$]; $CellContext`qmax$ = \
+$CellContext`q0$ + 5./$CellContext`sigma$$; $CellContext`qs$ = 
+              Subdivide[$CellContext`qmin$, $CellContext`qmax$, \
+$CellContext`nk$]; $CellContext`dq$ = ($CellContext`qmax$ - \
+$CellContext`qmin$)/$CellContext`nk$; $CellContext`a$ = (
+                 2. ($CellContext`sigma$$^2/Pi))^(1./4) 
+               Exp[(-$CellContext`sigma$$^2) ($CellContext`qs$ - \
+$CellContext`q0$)^2 + 
+                 I ($CellContext`qs$ - $CellContext`q0$) $CellContext`x0$$]; \
+$CellContext`norm$ = 
+              Sqrt[Total[
+                 Abs[$CellContext`a$]^2] $CellContext`dq$]; $CellContext`a$ = \
+$CellContext`a$/$CellContext`norm$; 
+             Table[Total[$CellContext`a$ \
+$CellContext`rightState$[$CellContext`x, $CellContext`qs$, $CellContext`tt$]] \
+($CellContext`dq$/Sqrt[
+                2. Pi]), {$CellContext`x, $CellContext`xs$}]]]; \
+$CellContext`packetBarrier$[
+            PatternTest[
+             Pattern[$CellContext`tt$, 
+              Blank[]], NumericQ]] := 
+          Module[{$CellContext`kmin$, $CellContext`kmax$, $CellContext`a$, \
+$CellContext`norm$, $CellContext`qvals$, $CellContext`tvals$, \
+$CellContext`rvals$, $CellContext`evals$, $CellContext`timePhase$, \
+$CellContext`spatial$}, $CellContext`kmin$ = 
+             Max[10^(-5), $CellContext`k0$ - 
+               5./$CellContext`sigma$$]; $CellContext`kmax$ = \
+$CellContext`k0$ + 5./$CellContext`sigma$$; $CellContext`ks$ = 
+             Subdivide[$CellContext`kmin$, $CellContext`kmax$, \
+$CellContext`nk$]; $CellContext`dk$ = ($CellContext`kmax$ - \
+$CellContext`kmin$)/$CellContext`nk$; $CellContext`a$ = (
+                2. ($CellContext`sigma$$^2/Pi))^(1./4) 
+              Exp[(-$CellContext`sigma$$^2) ($CellContext`ks$ - \
+$CellContext`k0$)^2 - 
+                I ($CellContext`ks$ - $CellContext`k0$) $CellContext`x0$$]; \
+$CellContext`norm$ = 
+             Sqrt[Total[
+                Abs[$CellContext`a$]^2] $CellContext`dk$]; $CellContext`a$ = \
+$CellContext`a$/$CellContext`norm$; $CellContext`qvals$ = 
+             Map[$CellContext`qOf$, $CellContext`ks$]; $CellContext`tvals$ = 
+             Map[$CellContext`barrierT$, $CellContext`ks$]; \
+$CellContext`rvals$ = 
+             Map[$CellContext`barrierR$, $CellContext`ks$]; \
+$CellContext`evals$ = $CellContext`hbar$^2 ($CellContext`ks$^2/(
+               2. $CellContext`m$)); $CellContext`timePhase$ = 
+             Exp[(-I) $CellContext`evals$ \
+($CellContext`tt$/$CellContext`hbar$)]; 
+            Table[$CellContext`spatial$ = 
+               Which[$CellContext`x < 0., 
+                 Exp[I $CellContext`ks$ $CellContext`x] + $CellContext`rvals$ 
+                  Exp[(-I) $CellContext`ks$ $CellContext`x], $CellContext`x <= \
+$CellContext`barrierWidth$$, 
+                 
+                 MapThread[# 
+                  Exp[I #2 $CellContext`barrierWidth$$] (
+                   Cos[#3 ($CellContext`x - $CellContext`barrierWidth$$)] + 
+                   I #2 $CellContext`sinOverQ$[#3, $CellContext`x - \
+$CellContext`barrierWidth$$])& , {$CellContext`tvals$, $CellContext`ks$, \
+$CellContext`qvals$}], True, $CellContext`tvals$ 
+                 Exp[I $CellContext`ks$ $CellContext`x]]; 
+              Total[$CellContext`a$ $CellContext`spatial$ \
+$CellContext`timePhase$] ($CellContext`dk$/Sqrt[
+                2. Pi]), {$CellContext`x, $CellContext`xs$}]]; \
+$CellContext`xs$ = 
+          Subdivide[$CellContext`xmin$, $CellContext`xmax$, $CellContext`nx$]; \
+$CellContext`potentialValues$ = Switch[$CellContext`system$$, "Free particle", 
+            ConstantArray[0., 
+             Length[$CellContext`xs$]], "Potential step", 
+            Map[If[# < 0., 0., $CellContext`v0$$]& , $CellContext`xs$], 
+            "Finite barrier", 
+            Map[
+            If[0. <= # <= $CellContext`barrierWidth$$, $CellContext`v0$$, 
+              0.]& , $CellContext`xs$]]; $CellContext`psiValues$ = Which[
+            
+            And[$CellContext`system$$ == 
+             "Free particle", $CellContext`waveForm$$ == "Wave packet"], 
+            
+            Map[$CellContext`freePacket$[#, $CellContext`time$$]& , \
+$CellContext`xs$], 
+            
+            And[$CellContext`system$$ == 
+             "Free particle", $CellContext`waveForm$$ == "Plane wave"], 
+            Exp[
+            I ($CellContext`k0$ $CellContext`xs$ - $CellContext`energy$ \
+($CellContext`time$$/$CellContext`hbar$))], 
+            
+            And[$CellContext`system$$ == 
+             "Potential step", $CellContext`direction$$ == 
+             "From left", $CellContext`waveForm$$ == "Wave packet"], 
+            $CellContext`packetFromLeft$[$CellContext`time$$], 
+            
+            And[$CellContext`system$$ == 
+             "Potential step", $CellContext`direction$$ == 
+             "From left", $CellContext`waveForm$$ == "Plane wave"], 
+            Map[Part[
+              $CellContext`leftState$[#, {$CellContext`k0$}, \
+$CellContext`time$$], 1]& , $CellContext`xs$], 
+            
+            And[$CellContext`system$$ == 
+             "Potential step", $CellContext`direction$$ == 
+             "From right", $CellContext`waveForm$$ == "Wave packet"], 
+            $CellContext`packetFromRight$[$CellContext`time$$], 
+            
+            And[$CellContext`system$$ == 
+             "Potential step", $CellContext`direction$$ == 
+             "From right", $CellContext`waveForm$$ == 
+             "Plane wave", $CellContext`validRight$], 
+            Map[Part[
+              $CellContext`rightState$[#, {
+               Sqrt[2. $CellContext`m$ ($CellContext`energy$ - \
+$CellContext`v0$$)]/$CellContext`hbar$}, $CellContext`time$$], 
+              1]& , $CellContext`xs$], 
+            
+            And[$CellContext`system$$ == 
+             "Finite barrier", $CellContext`waveForm$$ == "Wave packet"], 
+            $CellContext`packetBarrier$[$CellContext`time$$], 
+            
+            And[$CellContext`system$$ == 
+             "Finite barrier", $CellContext`waveForm$$ == "Plane wave"], 
+            Map[Part[
+              $CellContext`barrierState$[#, {$CellContext`k0$}, \
+$CellContext`time$$], 1]& , $CellContext`xs$], True, 
+            ConstantArray[0. + 0. I, 
+             Length[$CellContext`xs$]]]; $CellContext`probability$ = 
+          Chop[Abs[$CellContext`psiValues$]^2]; $CellContext`selectedViews$ = 
+          If[$CellContext`waveViews$$ === {}, {
+            "Magnitude"}, $CellContext`waveViews$$]; $CellContext`viewValues$ = 
+          Map[Switch[#, "Magnitude", 
+             Abs[$CellContext`psiValues$], "Real part", 
+             Re[$CellContext`psiValues$], "Imaginary part", 
+             Im[$CellContext`psiValues$], "Phase", 
+             
+             Arg[$CellContext`psiValues$]]& , $CellContext`selectedViews$]; \
+$CellContext`viewStyles$ = Map[Switch[#, "Magnitude", 
+             Directive[Blue, Thick], "Real part", 
+             Directive[Brown, Thick], "Imaginary part", 
+             Directive[Purple, Thick], "Phase", 
+             Directive[Orange, Thick]]& , $CellContext`selectedViews$]; If[
+           
+           And[$CellContext`system$$ == 
+            "Potential step", $CellContext`direction$$ == 
+            "From left"], $CellContext`reflection$ = Abs[
+               $CellContext`rLeft$[$CellContext`k0$]]^2; \
+$CellContext`transmission$ = If[Abs[
+                Im[$CellContext`q0$]] < 10^(-8), 
+              Re[($CellContext`q0$/$CellContext`k0$) Abs[
+                  $CellContext`tLeft$[$CellContext`k0$]]^2], 0.]]; If[
+           
+           And[$CellContext`system$$ == 
+            "Potential step", $CellContext`direction$$ == 
+            "From right", $CellContext`validRight$], $CellContext`q0$ = 
+            Sqrt[2. $CellContext`m$ ($CellContext`energy$ - \
+$CellContext`v0$$)]/$CellContext`hbar$; $CellContext`reflection$ = Abs[
+               $CellContext`rRight$[$CellContext`q0$]]^2; \
+$CellContext`transmission$ = Re[($CellContext`k0$/$CellContext`q0$) Abs[
+                 $CellContext`tRight$[$CellContext`q0$]]^2]]; 
+         If[$CellContext`system$$ == 
+           "Finite barrier", $CellContext`reflection$ = Abs[
+               $CellContext`barrierR$[$CellContext`k0$]]^2; \
+$CellContext`transmission$ = Abs[
+               $CellContext`barrierT$[$CellContext`k0$]]^2]; \
+$CellContext`potentialRange$ = {
+            Min[-0.5, Min[$CellContext`potentialValues$] - 0.2], 
+            
+            Max[$CellContext`energy$ + 0.5, $CellContext`meanEnergy$ + 0.2, 
+             Part[$CellContext`energyBand$, 2] + 0.2, 
+             Max[$CellContext`potentialValues$] + 
+             0.2]}; $CellContext`probRange$ = {0., 
+            Max[
+            0.05, 1.1 
+             Max[$CellContext`probability$]]}; $CellContext`waveRange$ = If[
+            And[
+            Length[$CellContext`selectedViews$] == 1, 
+             First[$CellContext`selectedViews$] == "Phase"], {-Pi, Pi}, 
+            Automatic]; $CellContext`xLabel$ = 
+          Switch[$CellContext`system$$, "Free particle", "free particle", 
+            "Potential step", "potential step", "Finite barrier", 
+            "finite square barrier"]; $CellContext`packetWarning$ = Which[
+            
+            And[$CellContext`system$$ == 
+             "Potential step", $CellContext`direction$$ == "From right", 
+             Not[$CellContext`validRight$]], 
+            "Right incidence requires central E0 > V_R.", 
+            
+            And[$CellContext`system$$ == 
+             "Finite barrier", $CellContext`direction$$ == "From right"], 
+            "Finite-barrier examples use incidence from the left.", True, 
+            ""]; $CellContext`presetButtons$ = 
+          Switch[$CellContext`system$$, "Potential step", 
+            Column[{
+              Row[{
+                Style["Demonstration presets: ", Bold], 
+                Button[
+                "Uphill: E < V_R", $CellContext`direction$$ = 
+                  "From left"; $CellContext`v0$$ = 0.75; $CellContext`e0$$ = 
+                  0.3; $CellContext`sigma$$ = 
+                  2.4; $CellContext`x0$$ = -6.; $CellContext`time$$ = 
+                  0.; $CellContext`waveForm$$ = 
+                  "Wave packet"; $CellContext`waveViews$$ = {
+                   "Magnitude", "Real part"}; $CellContext`showEnergy$$ = 
+                  True; $CellContext`showRT$$ = 
+                  True; $CellContext`measuredX$$ = None, Method -> "Queued"], 
+                
+                Spacer[8], 
+                Button[
+                "Uphill: E > V_R", $CellContext`direction$$ = 
+                  "From left"; $CellContext`v0$$ = 0.75; $CellContext`e0$$ = 
+                  1.3; $CellContext`sigma$$ = 
+                  3.2; $CellContext`x0$$ = -6.; $CellContext`time$$ = 
+                  0.; $CellContext`waveForm$$ = 
+                  "Wave packet"; $CellContext`waveViews$$ = {
+                   "Magnitude", "Real part"}; $CellContext`showEnergy$$ = 
+                  True; $CellContext`showRT$$ = 
+                  True; $CellContext`measuredX$$ = None, Method -> "Queued"], 
+                
+                Spacer[8], 
+                Button[
+                "Downhill", $CellContext`direction$$ = 
+                  "From left"; $CellContext`v0$$ = -0.75; $CellContext`e0$$ = 
+                  0.55; $CellContext`sigma$$ = 
+                  1.8; $CellContext`x0$$ = -4.; $CellContext`time$$ = 
+                  0.; $CellContext`waveForm$$ = 
+                  "Wave packet"; $CellContext`waveViews$$ = {
+                   "Magnitude", "Real part"}; $CellContext`showEnergy$$ = 
+                  True; $CellContext`showRT$$ = 
+                  True; $CellContext`measuredX$$ = None, Method -> 
+                 "Queued"]}], 
+              Style[
+              "Compare the propagating uphill and downhill presets: the wave \
+numbers are exchanged, so R and T are the same.", 
+               Darker[Red], 11]}, Spacings -> 0.35], "Finite barrier", 
+            Column[{
+              Row[{
+                Style["Finite-barrier examples: ", Bold], 
+                Button[
+                "Tunneling: E < V0", $CellContext`direction$$ = 
+                  "From left"; $CellContext`v0$$ = 
+                  0.75; $CellContext`barrierWidth$$ = 2.5; $CellContext`e0$$ = 
+                  0.3; $CellContext`sigma$$ = 
+                  2.4; $CellContext`x0$$ = -6.; $CellContext`time$$ = 
+                  0.; $CellContext`waveForm$$ = 
+                  "Wave packet"; $CellContext`waveViews$$ = {
+                   "Magnitude", "Real part"}; $CellContext`showEnergy$$ = 
+                  True; $CellContext`showRT$$ = 
+                  True; $CellContext`measuredX$$ = None, Method -> "Queued"], 
+                
+                Spacer[8], 
+                Button[
+                "Resonance: E > V0", $CellContext`direction$$ = 
+                  "From left"; $CellContext`v0$$ = 
+                  0.75; $CellContext`barrierWidth$$ = 3.; $CellContext`e0$$ = 
+                  0.75 + Pi^2/18.; $CellContext`sigma$$ = 
+                  3.2; $CellContext`x0$$ = -6.; $CellContext`time$$ = 
+                  0.; $CellContext`waveForm$$ = 
+                  "Wave packet"; $CellContext`waveViews$$ = {
+                   "Magnitude", "Real part"}; $CellContext`showEnergy$$ = 
+                  True; $CellContext`showRT$$ = 
+                  True; $CellContext`measuredX$$ = None, Method -> 
+                 "Queued"]}], 
+              Style[
+              "At the resonance preset, q L = Pi and the central-energy \
+prediction is T(E0) = 1. A finite packet also contains nearby nonresonant \
+energies.", 
+               Darker[Red], 11]}, Spacings -> 0.35], 
+            Blank[], Nothing]; $CellContext`energyEpilog$ = 
+          If[$CellContext`showEnergy$$, 
+            Join[
+             If[$CellContext`waveForm$$ == "Wave packet", {
+               Directive[Green, 
+                Opacity[0.1]], 
+               Rectangle[{$CellContext`xmin$, 
+                 Part[$CellContext`energyBand$, 1]}, {$CellContext`xmax$, 
+                 Part[$CellContext`energyBand$, 2]}]}, {}], {
+              Directive[
+               RGBColor[0., 0.28, 0.], 
+               Dashing[{0.045, 0.02}], 
+               AbsoluteThickness[3]], 
+              
+              Line[{{$CellContext`xmin$, $CellContext`energy$}, \
+{$CellContext`xmax$, $CellContext`energy$}}], 
+              Text[
+               Style["E0", 
+                RGBColor[0., 0.28, 0.], 12, Bold, Background -> 
+                White], {$CellContext`xmax$ - 
+                0.45, $CellContext`energy$}, {-1, -1}]}, 
+             If[$CellContext`waveForm$$ == "Wave packet", {
+               Directive[Dotted, Orange], 
+               
+               Line[{{$CellContext`xmin$, $CellContext`meanEnergy$}, \
+{$CellContext`xmax$, $CellContext`meanEnergy$}}]}, {}]], {}]; \
+$CellContext`energySummary$ = If[$CellContext`waveForm$$ == "Wave packet", 
+            Column[{
+              Row[{"Central E0 = ", 
+                NumberForm[$CellContext`energy$, {4, 3}], 
+                "    packet mean <H> = ", 
+                NumberForm[$CellContext`meanEnergy$, {4, 3}], 
+                "    Delta E = ", 
+                NumberForm[$CellContext`energySpread$, {4, 3}]}], 
+              Style[
+              "Green band = <H> +/- 2 Delta E; nominal width 4 Delta E \
+(clipped at E = 0 if needed)", 
+               Darker[Green, 0.65], 11, Bold]}], 
+            Row[{"Plane-wave energy E0 = ", 
+              
+              NumberForm[$CellContext`energy$, {4, 
+               3}]}]]; $CellContext`velocitySummary$ = 
+          Row[{"Phase velocity vp = ", 
+             NumberForm[$CellContext`phaseVelocity$, {4, 3}], 
+             "    group velocity vg = ", 
+             NumberForm[$CellContext`groupVelocity$, {4, 3}], 
+             "    (vg = 2 vp)"}]; $CellContext`markerEpilog$ = If[
+            NumericQ[$CellContext`measuredX$$], {
+             Directive[Red, Dashed, Thick], 
+             
+             InfiniteLine[{$CellContext`measuredX$$, 0.}, {0., 
+              1.}]}, {}]; $CellContext`boundaryLines$ = 
+          If[$CellContext`system$$ == "Finite barrier", {
+             Directive[Gray, Dashed], 
+             Line[{{0., 
+                Part[$CellContext`potentialRange$, 1]}, {0., 
+                Part[$CellContext`potentialRange$, 2]}}], 
+             Line[{{$CellContext`barrierWidth$$, 
+                
+                Part[$CellContext`potentialRange$, 
+                 1]}, {$CellContext`barrierWidth$$, 
+                Part[$CellContext`potentialRange$, 2]}}]}, {
+             Directive[Gray, Dashed], 
+             Line[{{0., 
+                Part[$CellContext`potentialRange$, 1]}, {0., 
+                
+                Part[$CellContext`potentialRange$, 
+                 2]}}]}]; $CellContext`measurementButton$ = 
+          With[{$CellContext`gridNow$ = $CellContext`xs$, \
+$CellContext`probNow$ = Clip[
+               Re[$CellContext`probability$], {0., Infinity}]}, 
+            Button["Make quantum measurement", 
+             If[
+             Total[$CellContext`probNow$] > 0., $CellContext`measuredX$$ = 
+              RandomChoice[$CellContext`probNow$ -> $CellContext`gridNow$]], 
+             Method -> "Queued"]]; $CellContext`measurementLabel$ = Dynamic[
+            If[
+             NumericQ[$CellContext`measuredX$$], 
+             Row[{"Measured position: ", 
+               NumberForm[$CellContext`measuredX$$, {4, 2}]}], 
+             "No measurement made"]]; Column[{
+            Row[{
+              Style["Model: " <> $CellContext`xLabel$, Bold], 
+              Spacer[15], 
+              
+              Style[$CellContext`packetWarning$, 
+               Red]}], $CellContext`scatteringSummary$, \
+$CellContext`presetButtons$, 
+            
+            Framed[$CellContext`energySummary$, Background -> 
+             Lighter[Blue, 0.9]], 
+            
+            Framed[$CellContext`velocitySummary$, Background -> 
+             Lighter[Orange, 0.9]], 
+            Grid[{{"Potential and energy", 
+               ListLinePlot[
+                Transpose[{$CellContext`xs$, $CellContext`potentialValues$}], 
+                PlotRange -> {{$CellContext`xmin$, $CellContext`xmax$}, \
+$CellContext`potentialRange$}, Frame -> True, 
+                FrameLabel -> {"Position x", "Energy"}, PlotStyle -> 
+                Directive[Purple, Thick], Epilog -> 
+                Join[$CellContext`energyEpilog$, $CellContext`boundaryLines$],
+                 ImageSize -> 560]}, {"Wave function", 
+               ListLinePlot[
+                Map[
+                Transpose[{$CellContext`xs$, #}]& , $CellContext`viewValues$],
+                 PlotRange -> {{$CellContext`xmin$, $CellContext`xmax$}, \
+$CellContext`waveRange$}, Frame -> True, 
+                FrameLabel -> {"Position x", "Wave function"}, 
+                PlotStyle -> $CellContext`viewStyles$, PlotLegends -> 
+                Placed[$CellContext`selectedViews$, Above], 
+                Epilog -> $CellContext`markerEpilog$, ImageSize -> 560]}, {
+              "Probability density", 
+               ListLinePlot[
+                Transpose[{$CellContext`xs$, $CellContext`probability$}], 
+                PlotRange -> {{$CellContext`xmin$, $CellContext`xmax$}, \
+$CellContext`probRange$}, Frame -> True, 
+                FrameLabel -> {"Position x", "Probability density"}, 
+                PlotStyle -> Directive[Black, Thick], 
+                Epilog -> $CellContext`markerEpilog$, ImageSize -> 560]}}, 
+             Alignment -> {Left, Center}], 
+            Row[{$CellContext`measurementButton$, 
+              Spacer[10], 
+              Button["Clear measurement", $CellContext`measuredX$$ = None], 
+              Spacer[15], $CellContext`measurementLabel$}], 
+            If[
+             And[$CellContext`showRT$$, 
+              
+              MemberQ[{
+               "Potential step", "Finite barrier"}, $CellContext`system$$]], 
+             Framed[
+              Row[{"At central E0:  ", "R = ", 
+                NumberForm[$CellContext`reflection$, {4, 3}], "    T = ", 
+                NumberForm[$CellContext`transmission$, {4, 3}], 
+                "    R + T = ", 
+                
+                NumberForm[$CellContext`reflection$ + \
+$CellContext`transmission$, {4, 3}]}], Background -> Lighter[Yellow, 0.85]], 
+             Nothing]}, Spacings -> 0.7]], 
+       "Specifications" :> {{{$CellContext`system$$, "Potential step", 
+           "System"}, {"Free particle", "Potential step", "Finite barrier"}, 
+          ControlType -> 
+          PopupMenu}, {{$CellContext`waveForm$$, "Wave packet", 
+           "Electron wave function form"}, {"Wave packet", "Plane wave"}, 
+          ControlType -> 
+          PopupMenu}, {{$CellContext`waveViews$$, {"Magnitude"}, 
+           "Wave-function views"}, {
+          "Real part", "Imaginary part", "Magnitude", "Phase"}, ControlType -> 
+          CheckboxBar}, 
+         Delimiter, {{$CellContext`direction$$, "From left", 
+           "Direction of incoming wave"}, {"From left", "From right"}, 
+          ControlType -> 
+          PopupMenu}, {{$CellContext`e0$$, 0.55, "Central energy E0"}, 0.05, 
+          1.5, 0.05, Appearance -> 
+          "Labeled"}, {{$CellContext`zeroMomentum$$, False, 
+           "Zero central momentum (free particle only)"}, {
+          True, False}}, {{$CellContext`v0$$, 0.75, 
+           "Potential value V0"}, -1., 1.2, 0.05, Appearance -> 
+          "Labeled"}, {{$CellContext`barrierWidth$$, 2.5, "Barrier width L"}, 
+          0.5, 6., 0.1, Appearance -> 
+          "Labeled"}, {{$CellContext`sigma$$, 1.2, "Initial width sigma"}, 
+          0.5, 3.2, 0.1, Appearance -> 
+          "Labeled"}, {{$CellContext`x0$$, -4., "Initial position x0"}, -8., 
+          8., 0.2, Appearance -> 
+          "Labeled"}, {{$CellContext`time$$, 0., "Time"}, 0., 16., 0.1, 
+          Appearance -> "Labeled", AnimationRate -> 0.25}, 
+         Delimiter, {{$CellContext`showEnergy$$, True, "Show energy band"}, {
+          True, False}}, {{$CellContext`showRT$$, True, "Show R and T"}, {
+          True, False}}}, 
+       "Options" :> {ControlPlacement -> Right, SynchronousUpdating -> False},
+        "DefaultOptions" :> {}],
+      ImageSizeCache->{1803., {1073., 1081.}},
+      SingleEvaluation->True],
+     Deinitialization:>None,
+     DynamicModuleValues:>{},
+     Initialization:>({
+       Attributes[$CellContext`m$] = {Temporary}, 
+        Attributes[$CellContext`xmin$] = {Temporary}, 
+        Attributes[$CellContext`xmax$] = {Temporary}, 
+        Attributes[$CellContext`nx$] = {Temporary}, 
+        Attributes[$CellContext`xs$] = {Temporary}, 
+        Attributes[$CellContext`potentialValues$] = {Temporary}, 
+        Attributes[$CellContext`meanEnergy$] = {Temporary}, 
+        Attributes[$CellContext`energySpread$] = {Temporary}, 
+        Attributes[$CellContext`energyBand$] = {Temporary}, 
+        Attributes[$CellContext`deltaK$] = {Temporary}, 
+        Attributes[$CellContext`phaseVelocity$] = {Temporary}, 
+        Attributes[$CellContext`groupVelocity$] = {Temporary}, 
+        Attributes[$CellContext`incidentWaveNumber$] = {Temporary}, 
+        Attributes[$CellContext`motionSign$] = {Temporary}, 
+        Attributes[$CellContext`stepSense$] = {Temporary}, 
+        Attributes[$CellContext`scatteringSummary$] = {Temporary}, 
+        Attributes[$CellContext`incidentPotential$] = {Temporary}, 
+        Attributes[$CellContext`destinationPotential$] = {Temporary}, 
+        Attributes[$CellContext`presetButtons$] = {Temporary}, 
+        Attributes[$CellContext`boundaryLines$] = {Temporary}, 
+        Attributes[$CellContext`rRight$] = {Temporary}, 
+        Attributes[$CellContext`sinOverQ$] = {Temporary}, 
+        Attributes[$CellContext`barrierT$] = {Temporary}, 
+        Attributes[$CellContext`barrierR$] = {Temporary}, 
+        Attributes[$CellContext`barrierState$] = {Temporary}, 
+        Attributes[$CellContext`packetBarrier$] = {Temporary}, 
+        Attributes[$CellContext`psiValues$] = {Temporary}, 
+        Attributes[$CellContext`probability$] = {Temporary}, 
+        Attributes[$CellContext`viewStyles$] = {Temporary}, 
+        Attributes[$CellContext`selectedViews$] = {Temporary}, 
+        Attributes[$CellContext`potentialRange$] = {Temporary}, 
+        Attributes[$CellContext`transmission$] = {Temporary}, 
+        Attributes[$CellContext`dq$] = {Temporary}, 
+        Attributes[$CellContext`packetWarning$] = {Temporary}, 
+        Attributes[$CellContext`energySummary$] = {Temporary}, 
+        Attributes[$CellContext`velocitySummary$] = {Temporary}, 
+        Attributes[$CellContext`markerEpilog$] = {Temporary}, 
+        Attributes[$CellContext`k$] = {Temporary}, 
+        Attributes[$CellContext`q$] = {Temporary}, 
+        Attributes[$CellContext`denominator$] = {Temporary}, 
+        Attributes[$CellContext`t$] = {Temporary}, 
+        Attributes[$CellContext`x$] = {Temporary}, 
+        Attributes[$CellContext`tt$] = {Temporary}, 
+        Attributes[$CellContext`d$] = {Temporary}, 
+        Attributes[$CellContext`kvals$] = {Temporary}, 
+        Attributes[$CellContext`spatial$] = {Temporary}, 
+        Attributes[$CellContext`a$] = {Temporary}, 
+        Attributes[$CellContext`qmin$] = {Temporary}, 
+        Attributes[$CellContext`qmax$] = {Temporary}, 
+        Attributes[$CellContext`timePhase$] = {Temporary}, 
+        Attributes[$CellContext`gridNow$] = {Temporary}, 
+        Attributes[$CellContext`probNow$] = {Temporary}}; 
+      Typeset`initDone$$ = True),
+     SynchronousInitialization->True,
+     UndoTrackedVariables:>{Typeset`show$$, Typeset`bookmarkMode$$},
+     UnsavedVariables:>{Typeset`initDone$$},
+     UntrackedVariables:>{Typeset`size$$}], "Manipulate",
+    Deployed->True,
+    StripOnInput->False],
+   Manipulate`InterpretManipulate[1]],
+  DynamicModuleValues:>{}]], "Output",
+ CellChangeTimes->{
+  4.001793646323544*^9, 4.001831285245881*^9, {4.0018321296424303`*^9, 
+   4.001832131252535*^9}, {4.0018336594271107`*^9, 4.00183366905961*^9}, 
+   4.001833766919283*^9, {4.001835002823668*^9, 4.00183500428926*^9}, {
+   4.001835151582098*^9, 4.001835167957178*^9}, 4.001835204902626*^9, {
+   4.001835886615799*^9, 4.00183592404253*^9}, {4.00183629026886*^9, 
+   4.0018362943954*^9}, {4.001836703234167*^9, 4.001836751484379*^9}, {
+   4.001889494597868*^9, 4.001889513090455*^9}, 4.001889561592534*^9, {
+   4.001889901207823*^9, 4.001889909048221*^9}, {4.001897128262968*^9, 
+   4.00189715007454*^9}, 4.0018972309706163`*^9, {4.001899385838352*^9, 
+   4.00189940394843*^9}, {4.001969614894121*^9, 4.001969623621036*^9}, 
+   4.001974256002275*^9, 4.001974301538248*^9, {4.001974341067699*^9, 
+   4.001974344170249*^9}, 4.002140142580895*^9, 4.002143547746704*^9, 
+   4.002143584846031*^9, 4.002143715979504*^9, 4.002573048868141*^9},
+ CellLabel->"Out[12]=",ExpressionUUID->"831c5d04-bb1d-4d73-ab5c-834b9de5943f"]
+}, Open  ]]
+}, Open  ]]
+},
+WindowSize->{1720, 1292},
+WindowMargins->{{0, Automatic}, {Automatic, 0}},
+WindowTitle->"Lecture 15 Wave-Packet Simulation",
+Magnification:>1.5 Inherited,
+FrontEndVersion->"14.0 for Mac OS X ARM (64-bit) (December 12, 2023)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"5e08eab2-cc84-45e0-bd91-0b49a08b647e"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[627, 23, 106, 0, 146, "Title",ExpressionUUID->"cf74e8d7-17e5-4c2e-a0ef-af9b190384d9"],
+Cell[736, 25, 189, 3, 53, "Text",ExpressionUUID->"6cdcd555-4aa9-4b88-88a8-404d84190bd9"],
+Cell[CellGroupData[{
+Cell[950, 32, 206, 4, 74, "Input",ExpressionUUID->"00a1ddaf-8ac5-47e5-b1fd-779bfdd61f43"],
+Cell[1159, 38, 45432, 875, 2182, "Output",ExpressionUUID->"831c5d04-bb1d-4d73-ab5c-834b9de5943f"]
+}, Open  ]]
+}, Open  ]]
+}
+]
+*)
+

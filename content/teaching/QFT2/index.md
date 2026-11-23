@@ -37,8 +37,7 @@ Below is the official course schedule for **Spring 2026**.
 - 🗂️ [Syllabus](Syllabus.pdf)
 - 📄 [Lecture Notes](lecture-notes.pdf)
 - 📄 [Assignments](assignments.pdf)
-- 📄 [Assignment Solutions](hw-soln.pdf)
-- 💻 [Sample code and simulations](when applicable)
+- 📄 Assignment solutions will be posted when available.
 
 ---
 

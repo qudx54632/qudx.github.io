@@ -36,3 +36,4 @@ _build:
 - [Lecture Note 20: Symmetry, Degeneracy, and the Isotropic Harmonic Oscillator(PDF)](lecture-note-20.pdf)
 - [Lecture Note 21:  Angular-Momentum Operators and Dirac Notation(PDF)](lecture-note-21.pdf)
 - [Lecture Note 22:  Angular-Momentum Eigenvalues: Ladder Operators and Allowed Values(PDF)](lecture-note-22.pdf)
+- [Lecture Note 23:  Spherical Harmonics, Spin, and Central Potentials(PDF)](lecture-note-23.pdf)

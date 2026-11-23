@@ -30,7 +30,6 @@ The course introduces the foundations and essential techniques of quantum field 
 - 📄 [Lecture Notes (PDF)](lecture-notes.pdf)
 - 📄 [Assignments (PDF)](assignments.pdf) 
 - 📄 [Assignment Solutions (PDF)](hw-soln.pdf)    
-- 💻 [Sample code and simulations](when applicable)  
 
 ---
 

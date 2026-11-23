@@ -14,8 +14,6 @@ _build:
 
 ## Assignment Solutions
 
-*No assignment solutions have been posted yet.*
-
 - [Assignment 1 Solutions (PDF)](assignment-01-solutions.pdf)
 - [Assignment 2 Solutions (PDF)](assignment-02-solutions.pdf)
 - [Assignment 3 Solutions (PDF)](assignment-03-solutions.pdf)

@@ -38,6 +38,8 @@ Below is the official course schedule for **Fall 2026**.
 </a>
 </div>
 
+<p style="color: red;"><strong>Final exam:</strong> December 25, 10:00–11:30 a.m.<br><strong>Location:</strong> TBA</p>
+
 
 ---
 
@@ -53,15 +55,15 @@ Below is the official course schedule for **Fall 2026**.
 
 ## 🧮 Topics Covered
 
-- Mathematical foundations of quantum mechanics
-- Wave functions and the Schrodinger equation
-- Operators, eigenvalues, and expectation values
-- One-dimensional quantum systems
-- Angular momentum and spin
-- Central potentials and the hydrogen atom
-- Time-independent perturbation theory
-- Variational and semiclassical methods
-- Identical particles
+- Superposition, quantum states, measurement, and the experimental foundations of quantum mechanics
+- Wave functions, probability amplitudes, normalization, expectation values, uncertainty, and momentum
+- Operators, observables, commutators, compatible measurements, and Dirac notation
+- Time evolution, the Schrödinger equation, unitary evolution, and stationary states
+- One-dimensional bound states and scattering, including infinite and finite wells, delta-function wells, potential steps, barriers, tunneling, and resonances
+- Wave packets, dispersion, group velocity, probability current, and the S-matrix
+- The quantum harmonic oscillator, ladder operators, symmetries, and degeneracy in the isotropic three-dimensional oscillator
+- Angular momentum, ladder methods, spherical harmonics, spin, central potentials, and the hydrogen atom
+- Qubits, tensor products, quantum gates, entanglement, quantum algorithms, EPR, and Bell's theorem
 
 ---
 
@@ -69,11 +71,14 @@ Below is the official course schedule for **Fall 2026**.
 
 By the end of the course, students will be able to:
 
-- Understand the postulates and mathematical framework of quantum mechanics
-- Solve the Schrodinger equation for standard quantum systems
-- Work with operators, commutators, and quantum measurements
-- Analyze angular momentum and spin
-- Apply approximation methods to systems without exact solutions
+- Describe quantum states and measurements using probability amplitudes, wave functions, operators, and Dirac notation
+- Calculate expectation values, uncertainties, momentum distributions, and the consequences of noncommuting observables
+- Solve and interpret the time-dependent and time-independent Schrödinger equations for standard one-dimensional systems
+- Analyze bound states and scattering, including tunneling, wave-packet dispersion, probability current, resonances, and S-matrix unitarity
+- Use ladder operators to obtain the spectrum and states of the quantum harmonic oscillator, and explain symmetry-related degeneracy
+- Apply angular-momentum operators and spherical harmonics to central potentials and the hydrogen atom, while distinguishing orbital angular momentum from spin
+- Represent and manipulate single- and multi-qubit states with matrices, tensor products, and quantum gates, including simple entanglement and quantum algorithms
+- Explain the EPR argument and derive how Bell's theorem rules out local hidden-variable descriptions of quantum correlations
 
 ---
 

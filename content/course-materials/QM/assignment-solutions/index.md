@@ -22,3 +22,6 @@ _build:
 - [Assignment 6 Solutions (PDF)](assignment-06-solutions.pdf)
 - [Assignment 7 Solutions (PDF)](assignment-07-solutions.pdf)
 - [Assignment 8 Solutions (PDF)](assignment-08-solutions.pdf)
+- [Assignment 9 Solutions (PDF)](assignment-09-solutions.pdf)
+- [Assignment 10 Solutions (PDF)](assignment-10-solutions.pdf)
+- [Quiz Solutions (pptx)](Quiz-solutions.pptx)

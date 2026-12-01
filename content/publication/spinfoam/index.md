@@ -10,6 +10,23 @@ image:
 
 ### Selected Publications
 
+<strong>Dongxue Qu</strong>, Sean Tobin, Hongguang Liu, Muxin Han<br>
+<em>Numerical Implementation and Tests of the Quadratic Effective Action for Lorentzian Spinfoam Amplitudes</em><br>
+arXiv:2611.25031 [gr-qc], 2026<br>
+<a href="https://arxiv.org/pdf/2611.25031">PDF</a> ·
+<a href="https://arxiv.org/abs/2611.25031">arXiv</a> ·
+<a href="https://inspirehep.net/literature/3231231">INSPIRE</a><br>
+<em>Cited by</em>: <span id="citecount-3231231">updating…</span>
+
+<script>
+fetch("https://inspirehep.net/api/literature/3231231")
+  .then(res => res.json())
+  .then(data => {
+    const count = data.metadata?.citation_count ?? "0";
+    document.getElementById("citecount-3231231").innerText = count;
+  });
+</script>
+
 Muxin Han, Zichang Huang, Hongguang Liu, <strong>Dongxue Qu*</strong><br>
 <em>Complex critical points and curved geometries in four-dimensional Lorentzian spinfoam quantum gravity</em><br>
 Phys. Rev. D <strong>106</strong>, 044005 (2022) · arXiv:2110.10670 [gr-qc]<br>
